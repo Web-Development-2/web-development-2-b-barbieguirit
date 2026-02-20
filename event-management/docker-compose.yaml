@@ -1,0 +1,37 @@
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: event_management_root_password
+      MYSQL_DATABASE: event_management
+      MYSQL_USER: event_management_user
+      MYSQL_PASSWORD: event_management_password
+    ports:
+      - "3315:3306"
+    volumes:
+      - event_management_mysql_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+    networks:
+      - event_management_network
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: Event_Managent_user
+      PMA_PASSWORD: event_management_password
+    ports:
+      - "8089:80"
+    depends_on:
+      - mysql
+    networks:
+      - event_management_network
+
+volumes:
+  event_management_mysql_data:
+
+networks:
+  event_management_network:
+    
